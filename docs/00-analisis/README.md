@@ -58,12 +58,3 @@ En el sector tecnológico actual, el patrón arquitectónico implementado en **W
 * **Proveedores Cloud y Hosting Gestionado (OVHcloud, DigitalOcean, AWS Lightsail):** Ofrecen despliegues de aplicaciones PHP/MySQL contenerizadas donde los datos críticos residen en redes privadas aisladas (VPC) inaccesibles directamente desde Internet, exactamente igual que nuestra separación entre la DMZ (`192.168.10.0/24`) y la red de base de datos (`192.168.20.0/24`).
 * **Administraciones Públicas y Portales Open Data (Ajuntament de Barcelona - Open Data BCN):** Utilizan arquitecturas desacopladas donde la capa de presentación web (DMZ) consulta bases de datos internas mediante consultas parametrizadas para publicar catálogos ciudadanos (como los equipamientos educativos empleados en nuestra base de datos `equipamientos`).
 * **Empresas de Desarrollo Web y Agencias Digitales:** Emplean contenedores `vsftpd` vinculados mediante *bind mounts* a los directorios raíz de Apache/Nginx para permitir que los equipos de contenido suban actualizaciones sin otorgar privilegios `root` ni acceso SSH al servidor de producción.
-
----
-
-## 4. Fuentes y Documentación Técnica Consultada
-
-* **Docker Official Documentation:** *Manage data in containers (Bind mounts vs. Volumes)* y *Restart policies (`--restart always`)*.
-* **PHP Manual (php.net):** *MySQLi Prepared Statements* para prevención de inyecciones SQL.
-* **OWASP Foundation:** *SQL Injection Prevention Cheat Sheet* y *DMZ Network Segmentation Best Practices*.
-* **Ubuntu Server Documentation:** *UFW (Uncomplicated Firewall)* y configuración de red estática mediante *Netplan*.
