@@ -7,7 +7,7 @@ Dos clientes en la red Intranet (`ASIXc2-ITB5a`, `192.168.20.0/24`): uno Linux (
 | Cliente | Sistema | Red de Isard | IP | Asignación |
 |---|---|---|---|---|
 | `cliente` | Ubuntu | `ASIXc2-ITB5a` | Dentro de `192.168.20.100-200` | DHCP |
-| Windows | Windows | `ASIXc2-ITB5a` | `192.168.20.103` | DHCP |
+| Windows | Windows | `ASIXc2-ITB5a` | Del rango DHCP (`192.168.20.103` el 2026-11-10, `192.168.20.100` el 2026-12-07) | DHCP |
 
 Configuración que reciben: máscara `255.255.255.0`, puerta de enlace `192.168.20.1`, DNS `192.168.20.1` y sufijo `g05.itb`.
 
@@ -67,9 +67,19 @@ El enunciado exige el usuario `bchecker` en todos los sistemas.
 
 El aviso `CONTRASENYA DOLENTA` de `chpasswd` es solo informativo (la contraseña contiene el nombre de usuario): la contraseña se aplica igualmente.
 
-El cliente Linux tiene `openssh-server` instalado. En Windows no se ha podido instalar OpenSSH Server con `Add-WindowsCapability` (error `0x8024402c`, no alcanza Windows Update), así que el acceso a Windows con `bchecker` es local.
+El cliente Linux tiene `openssh-server` instalado. En Windows, la primera vez `Add-WindowsCapability` falló con el error `0x8024402c` (sin acceso a Windows Update); al repetirlo más tarde se instaló bien. Después se arrancó el servicio:
+
+```powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
+Get-Service sshd
+Get-NetFirewallRule -Name *OpenSSH* | Select-Object Name, Enabled
+```
+
+`sshd` queda en `Running` con arranque automático y la regla de firewall `OpenSSH-Server-In-TCP` habilitada. Prueba desde el router (2026-12-07): `ssh bchecker@192.168.20.100` entra en la consola de Windows como `bchecker` y `ipconfig` muestra la IP `192.168.20.100`, la puerta de enlace `192.168.20.1` y el sufijo `g05.itb`.
 
 ## 5. Pendiente
 
 - Probar la web `http://www.g05.itb` en el navegador de Windows y hacer la captura.
-- Valorar OpenSSH Server en Windows y probar `ssh bchecker@<IP del cliente Linux>` desde el router.
+- Probar `ssh bchecker@<IP del cliente Linux>` desde el router.
