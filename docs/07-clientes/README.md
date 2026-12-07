@@ -56,7 +56,20 @@ sudo apt install -y iputils-ping curl ftp dnsutils netcat-openbsd
 
 Desde cualquiera de los dos clientes: `http://www.g05.itb`, `http://W-05` o `http://192.168.10.10`.
 
-## 4. Pendiente
+## 4. Usuario bchecker (2026-12-07)
 
-- Probar la web en el navegador de Windows y hacer la captura.
-- Probar `bchecker` en los dos clientes (tarea 6 del Sprint 3).
+El enunciado exige el usuario `bchecker` en todos los sistemas.
+
+| Cliente | Cómo se creó | Comprobación |
+|---|---|---|
+| Linux | `sudo useradd -m -s /bin/bash -G sudo bchecker` y `chpasswd` | `id bchecker` muestra el grupo `sudo`; con `su - bchecker`, `sudo whoami` responde `root` |
+| Windows | PowerShell como administrador: `New-LocalUser` y `Add-LocalGroupMember -SID S-1-5-32-544` | `Get-LocalGroupMember -SID S-1-5-32-544` lista `bchecker` entre los administradores |
+
+El aviso `CONTRASENYA DOLENTA` de `chpasswd` es solo informativo (la contraseña contiene el nombre de usuario): la contraseña se aplica igualmente.
+
+El cliente Linux tiene `openssh-server` instalado. En Windows no se ha podido instalar OpenSSH Server con `Add-WindowsCapability` (error `0x8024402c`, no alcanza Windows Update), así que el acceso a Windows con `bchecker` es local.
+
+## 5. Pendiente
+
+- Probar la web `http://www.g05.itb` en el navegador de Windows y hacer la captura.
+- Valorar OpenSSH Server en Windows y probar `ssh bchecker@<IP del cliente Linux>` desde el router.
