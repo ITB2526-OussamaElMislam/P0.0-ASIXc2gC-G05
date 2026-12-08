@@ -71,14 +71,33 @@ Ejemplos reales del proyecto:
 
 ## 6. Acceso por SSH a GitHub
 
-Pendiente (tarea 11 del Sprint 3): crear una clave SSH en la VM, añadir la pública a GitHub y comprobar con `ssh -T git@github.com`.
+El enunciado pide que el servidor se valide con GitHub por intercambio de clave pública y privada. Se hizo el 2026-12-08 en el cliente Linux (`cliente`), con el usuario `bchecker`.
 
 ```bash
-ssh-keygen -t ed25519 -C "P0.0-G05"
+sudo apt install -y git openssh-client
+ssh-keygen -t ed25519 -C "P0.0-G05" -f ~/.ssh/id_ed25519 -N ""
 cat ~/.ssh/id_ed25519.pub
 ```
 
-> Captura pendiente: clave añadida en GitHub y respuesta de `ssh -T git@github.com`.
+1. La clave **privada** (`~/.ssh/id_ed25519`) se queda en la máquina y no se comparte nunca.
+2. La clave **pública** (`id_ed25519.pub`) se añade en GitHub: Settings → SSH and GPG keys → New SSH key, tipo *Authentication Key*.
+3. Se comprueba la conexión:
+
+```bash
+ssh -T git@github.com
+```
+
+Resultado: `Hi ITB2526-OussamaElMislam! You've successfully authenticated, but GitHub does not provide shell access.`
+
+La clave se genera con el mismo usuario que después usa Git. Una primera prueba falló con `Permission denied (publickey)` porque se ejecutó con otro usuario (`isard`), cuya carpeta `~/.ssh` no tenía esa clave.
+
+Para usar el repositorio por SSH:
+
+```bash
+git clone git@github.com:ITB2526-OussamaElMislam/P0.0-ASIXc2gC-G05.git
+```
+
+Si el remoto ya estaba clonado por HTTPS: `git remote set-url origin git@github.com:ITB2526-OussamaElMislam/P0.0-ASIXc2gC-G05.git`.
 
 ## 7. Plan B: gestionar el repositorio sin Claude
 
@@ -151,4 +170,4 @@ En la página del repositorio: **Code → Download ZIP**. Así se tiene una copi
 ## 8. Pendiente
 
 - Se eliminó `diagramas/arquitectura_p0_0_dmz_intranet.png` (rangos `172.16.x.x` antiguos); el diagrama vigente es `diagrama.png`.
-- Completar este documento con la clave SSH cuando se cree.
+- Probar `git clone` y `git pull` por SSH desde el cliente y añadir la captura.

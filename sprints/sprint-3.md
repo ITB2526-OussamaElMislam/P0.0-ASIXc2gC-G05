@@ -17,7 +17,7 @@
 | 8 | Desplegar la app en `W-05` y conectarla a la BBDD | Raul | Hecho |
 | 9 | Probar desde un cliente que la app muestra las tablas | Todos | Hecho (captura en `docs/05-web`) |
 | 10 | Revisar que `bchecker` funciona en todo | Todos | Hecho: `sudo` en las 3 VM y `bchecker` en los dos clientes (2026-12-07) |
-| 11 | GitHub: clave pública/privada | Oussama | Pendiente |
+| 11 | GitHub: clave pública/privada | Oussama | Hecho: `ssh -T git@github.com` autentica (2026-12-08) |
 | 12 | Documentar el control de versiones | Oussama | Hecho (`docs/09-control-versiones`) |
 | 13 | Montar el árbol de documentación en Markdown | Todos | Hecho |
 | 14 | Actualizar el diagrama final | Oussama | Hecho: diagrama vigente `diagrama.png`; eliminado el antiguo |
@@ -27,7 +27,7 @@
 
 - Qué se ha entregado: FTP en Docker con modo pasivo, clientes Linux y Windows por DHCP, la aplicación web conectada a la BBDD y toda la documentación en el repo.
 - Demostración: la app muestra las tablas de la BBDD desde un cliente; subida y bajada de un fichero por FTP con `bchecker`.
-- Qué no se ha completado y por qué: falta la clave SSH de GitHub (tarea 11). Quedan también algunas capturas.
+- Qué no se ha completado y por qué: solo quedan algunas capturas.
 
 ## Retrospectiva
 
