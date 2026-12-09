@@ -11,7 +11,7 @@
 # (nftables), DHCP (Kea), DNS (bind9, zona g05.itb) y SSH. Al final verifica.
 # Las copias de lo que había antes se guardan en /root/backup-R-05-<fecha>.
 # =============================================================================
-set -uo pipefail
+set -u
 
 # ----------------------------- Variables -------------------------------------
 HOSTNAME_R="R-05"
