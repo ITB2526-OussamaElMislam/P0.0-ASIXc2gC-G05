@@ -10,13 +10,14 @@
 # Deja configurado: hostname, bchecker, netplan, ip_forward, NAT + firewall
 # (nftables), DHCP (Kea), DNS (bind9, zona g05.itb) y SSH. Al final verifica.
 # Las copias de lo que había antes se guardan en /root/backup-R-05-<fecha>.
+# Si las interfaces se llaman distinto: sudo IF_NAT=ens3 IF_DMZ=ens4 IF_INT=ens5 bash deploy_R-05.sh
 # =============================================================================
 set -uo pipefail
 
 # ----------------------------- Variables -------------------------------------
 HOSTNAME_R="R-05"
 DOMAIN="g05.itb"
-IF_NAT="enp1s0"; IF_DMZ="enp2s0"; IF_INT="enp3s0"
+IF_NAT="${IF_NAT:-enp1s0}"; IF_DMZ="${IF_DMZ:-enp2s0}"; IF_INT="${IF_INT:-enp3s0}"   # se pueden cambiar al lanzar el script
 IP_DMZ="192.168.10.1/24"; IP_INT="192.168.20.1/24"
 IP_ROUTER_INT="192.168.20.1"; IP_ROUTER_DMZ="192.168.10.1"
 IP_WEB="192.168.10.10"; IP_BBDD="192.168.20.10"
