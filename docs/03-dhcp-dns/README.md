@@ -68,7 +68,9 @@ Los avisos `WARN` sobre multihilo que muestra la validación son normales.
 
 ![Cliente Linux con IP por DHCP (192.168.20.100, dynamic) y salida a internet](img/cliente-linux-dhcp.png)
 
-> Pendiente: captura de `kea-leases4.csv` en el router.
+![Préstamos de Kea en `kea-leases4.csv`](img/kea-leases4.png)
+
+En el CSV se ve cada préstamo: el cliente Linux (`cliente`) tiene `192.168.20.101` y el Windows (`desktop-n65cdq5`) tiene `192.168.20.102`. La línea de `192.168.20.100` sin dirección MAC y con estado `1` es un préstamo rechazado (*declined*): al reconstruir el router con `deploy_R-05.sh` se borró la lista de préstamos y Kea entregó la `.100` a Windows cuando el cliente Linux ya la tenía; Windows detectó el duplicado, rechazó la dirección y Kea le dio otra.
 
 ## 2. DNS con bind9
 

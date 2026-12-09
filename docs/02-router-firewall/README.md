@@ -220,7 +220,7 @@ Con esto quedan comprobadas todas las reglas de la tabla 4.1.
 
 ![B-05: salida a internet](img/b05-ping-internet.png)
 
-> Pendiente la captura de `nc -zv -w 3 192.168.20.10 3306` en `W-05` con el resultado `succeeded`.
+![W-05: nc al 3306 de B-05, `succeeded`](img/w05-nc-3306-ok.png)
 
 ## 6. SSH
 

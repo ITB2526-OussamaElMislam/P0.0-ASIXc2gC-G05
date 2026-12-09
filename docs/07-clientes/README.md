@@ -7,7 +7,7 @@ Dos clientes en la red Intranet (`ASIXc2-ITB5a`, `192.168.20.0/24`): uno Linux (
 | Cliente | Sistema | Red de Isard | IP | Asignación |
 |---|---|---|---|---|
 | `cliente` | Ubuntu | `ASIXc2-ITB5a` | Dentro de `192.168.20.100-200` | DHCP |
-| Windows | Windows | `ASIXc2-ITB5a` | Del rango DHCP (`192.168.20.103` el 2026-11-10, `192.168.20.100` el 2026-12-07) | DHCP |
+| Windows | Windows | `ASIXc2-ITB5a` | Del rango DHCP (`192.168.20.103` el 2026-11-10, `192.168.20.100` el 2026-12-07, `192.168.20.102` el 2026-12-09) | DHCP |
 
 Configuración que reciben: máscara `255.255.255.0`, puerta de enlace `192.168.20.1`, DNS `192.168.20.1` y sufijo `g05.itb`.
 
@@ -36,7 +36,7 @@ ping 8.8.8.8
 
 ![Cliente Windows: la aplicación web en `http://192.168.10.10` mostrando la tabla de la BBDD](img/windows-web-app.png)
 
-> Pendiente: repetir la captura con `http://www.g05.itb` en la barra de direcciones (hoy se abrió por IP).
+![Cliente Windows: la aplicación web en `http://www.g05.itb`](img/windows-web-www-g05-itb.png)
 
 ## 2. Cliente Linux
 
@@ -95,5 +95,4 @@ Get-NetFirewallRule -Name *OpenSSH* | Select-Object Name, Enabled
 
 ## 5. Pendiente
 
-- Repetir la captura de la web en Windows con `http://www.g05.itb`.
 - Probar `ssh bchecker@<IP del cliente Linux>` desde el router.
