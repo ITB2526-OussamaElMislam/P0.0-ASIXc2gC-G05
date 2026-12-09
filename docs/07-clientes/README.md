@@ -34,7 +34,9 @@ ping 8.8.8.8
 
 ![Cliente Linux: IP por DHCP y salida a internet](img/linux-dhcp-ip.png)
 
-> Pendiente: la web `http://www.g05.itb` en el navegador de Windows.
+![Cliente Windows: la aplicación web en `http://192.168.10.10` mostrando la tabla de la BBDD](img/windows-web-app.png)
+
+> Pendiente: repetir la captura con `http://www.g05.itb` en la barra de direcciones (hoy se abrió por IP).
 
 ## 2. Cliente Linux
 
@@ -93,5 +95,5 @@ Get-NetFirewallRule -Name *OpenSSH* | Select-Object Name, Enabled
 
 ## 5. Pendiente
 
-- Probar la web `http://www.g05.itb` en el navegador de Windows y hacer la captura.
+- Repetir la captura de la web en Windows con `http://www.g05.itb`.
 - Probar `ssh bchecker@<IP del cliente Linux>` desde el router.
