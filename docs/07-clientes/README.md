@@ -30,7 +30,11 @@ ping 8.8.8.8
 | `ping 8.8.8.8` | Responde: 0% perdidos, salida a internet por el NAT del router |
 | Explorador de archivos, `ftp://192.168.10.10` | Muestra los ficheros del servidor FTP: `ftp.txt`, `index.html`, `index.php` y `prueba1` |
 
-> Capturas: ya hecha la de `ipconfig`, `nslookup`, `ping` y el FTP en el Explorador. Pendiente: la web `http://www.g05.itb` en el navegador.
+![Cliente Windows: ipconfig, nslookup, ping y FTP en el Explorador](img/windows-pruebas.png)
+
+![Cliente Linux: IP por DHCP y salida a internet](img/linux-dhcp-ip.png)
+
+> Pendiente: la web `http://www.g05.itb` en el navegador de Windows.
 
 ## 2. Cliente Linux
 
@@ -65,6 +69,10 @@ El enunciado exige el usuario `bchecker` en todos los sistemas.
 | Linux | `sudo useradd -m -s /bin/bash -G sudo bchecker` y `chpasswd` | `id bchecker` muestra el grupo `sudo`; con `su - bchecker`, `sudo whoami` responde `root` |
 | Windows | PowerShell como administrador: `New-LocalUser` y `Add-LocalGroupMember -SID S-1-5-32-544` | `Get-LocalGroupMember -SID S-1-5-32-544` lista `bchecker` entre los administradores |
 
+![Cliente Linux: `bchecker` con `sudo`](img/linux-bchecker-sudo.png)
+
+![Cliente Windows: `bchecker` entre los administradores](img/windows-bchecker-admin.png)
+
 El aviso `CONTRASENYA DOLENTA` de `chpasswd` es solo informativo (la contraseña contiene el nombre de usuario): la contraseña se aplica igualmente.
 
 El cliente Linux tiene `openssh-server` instalado. En Windows, la primera vez `Add-WindowsCapability` falló con el error `0x8024402c` (sin acceso a Windows Update); al repetirlo más tarde se instaló bien. Después se arrancó el servicio:
@@ -78,6 +86,10 @@ Get-NetFirewallRule -Name *OpenSSH* | Select-Object Name, Enabled
 ```
 
 `sshd` queda en `Running` con arranque automático y la regla de firewall `OpenSSH-Server-In-TCP` habilitada. Prueba desde el router (2026-12-07): `ssh bchecker@192.168.20.100` entra en la consola de Windows como `bchecker` y `ipconfig` muestra la IP `192.168.20.100`, la puerta de enlace `192.168.20.1` y el sufijo `g05.itb`.
+
+![Windows: `sshd` en marcha y regla de firewall](img/windows-sshd.png)
+
+![SSH desde el router al cliente Windows como `bchecker`](img/windows-ssh-desde-router.png)
 
 ## 5. Pendiente
 

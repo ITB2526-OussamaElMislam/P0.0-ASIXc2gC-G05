@@ -42,7 +42,9 @@ sudo netplan try
 ip -br a
 ```
 
-> Captura pendiente: salida de `ip -br a` con las tres interfaces.
+![ip -br a en R-05](img/ip-br-a-router.png)
+
+![Rutas del router (`ip route`) y ping a B-05](img/ip-route-router.png)
 
 ## 3. Reenvío de paquetes
 
@@ -185,7 +187,13 @@ sudo journalctl -k | grep "R-05 forward drop"
 
 Las horas del `journalctl` están en UTC (una hora por detrás de la hora local).
 
-> Capturas pendientes: `sudo nft list ruleset` con los contadores, las líneas del `journalctl` con `DPT=3306`, y los `nc` y el `ssh` en el cliente.
+![Cadenas input y forward con `policy drop`](img/nft-list-ruleset.png)
+
+![Cliente: ping, nslookup, ssh al router y nc al 80 y al 3306](img/cliente-pruebas-2026-11-10.png)
+
+![Cliente: nc al 3306 de W-05, bloqueado](img/cliente-nc-3306-bloqueado.png)
+
+![Log del firewall: `R-05 forward drop` con `DPT=3306`](img/journalctl-forward-drop.png)
 
 ### 5.2 Pruebas con las VM de la DMZ y la BBDD encendidas (2026-11-10)
 
@@ -202,7 +210,17 @@ Las horas del `journalctl` están en UTC (una hora por detrás de la hora local)
 
 Con esto quedan comprobadas todas las reglas de la tabla 4.1.
 
-> Capturas: las del `curl`, el FTP, el `nc` al 3306 y los bloqueos y pings desde `W-05` y `B-05` ya están hechas y hay que subirlas a `docs/02-router-firewall/img/`.
+![curl a la web desde el cliente: 200 OK](img/cliente-curl-web.png)
+
+![FTP desde el cliente: login, ls y subida](img/cliente-ftp-1.png)
+
+![FTP desde el cliente: descarga y comprobación](img/cliente-ftp-2.png)
+
+![W-05: nc al 22 bloqueado, ping a B-05 bloqueado y salida a internet](img/w05-bloqueos-y-salida.png)
+
+![B-05: salida a internet](img/b05-ping-internet.png)
+
+> Pendiente la captura de `nc -zv -w 3 192.168.20.10 3306` en `W-05` con el resultado `succeeded`.
 
 ## 6. SSH
 

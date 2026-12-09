@@ -89,6 +89,8 @@ ssh -T git@github.com
 
 Resultado: `Hi ITB2526-OussamaElMislam! You've successfully authenticated, but GitHub does not provide shell access.`
 
+![ssh -T git@github.com autenticado](img/ssh-github-ok.png)
+
 La clave se genera con el mismo usuario que después usa Git. Una primera prueba falló con `Permission denied (publickey)` porque se ejecutó con otro usuario (`isard`), cuya carpeta `~/.ssh` no tenía esa clave.
 
 Para usar el repositorio por SSH:

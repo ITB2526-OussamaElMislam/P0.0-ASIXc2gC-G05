@@ -66,7 +66,9 @@ Los avisos `WARN` sobre multihilo que muestra la validación son normales.
 - En el router, los préstamos quedan en `/var/lib/kea/kea-leases4.csv`.
 - Para ver las peticiones: `sudo tcpdump -ni enp3s0 port 67 or port 68`.
 
-> Captura pendiente: cliente con su IP y `kea-leases4.csv`.
+![Cliente Linux con IP por DHCP (192.168.20.100, dynamic) y salida a internet](img/cliente-linux-dhcp.png)
+
+> Pendiente: captura de `kea-leases4.csv` en el router.
 
 ## 2. DNS con bind9
 
@@ -150,7 +152,9 @@ Desde un cliente de la Intranet (2026-10-28):
 | `nslookup R-05` | `R-05.g05.itb` → `192.168.20.1` |
 | `nslookup www` | Alias de `W-05.g05.itb` → `192.168.10.10` (2026-11-10) |
 
-> Captura pendiente: `ping R-05` y `nslookup R-05` en el cliente.
+![Cliente Linux: ping a google.com y nslookup www](img/cliente-linux-dns.png)
+
+![Cliente Windows: nslookup www, ping R-05 y ping 8.8.8.8](img/cliente-windows-dns.png)
 
 ## 3. Pendiente
 
